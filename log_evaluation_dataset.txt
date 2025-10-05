@@ -1,0 +1,149 @@
+(kg_env) aarroyo@redev-ai-6-VLM-dev:~/kg/Fact-or-Fiction$ python3 create_evaluation_dataset.py 
+Cargando archivo Pickle desde: /home/aarroyo/kg/Fact-or-Fiction/data/dbpedia/dbpedia_2015_undirected_light.pickle...
+Cargando archivo JSON desde: perturbed_test_cases_final.json...
+Cargando archivo JSON desde: one_hop_claims.json...
+Creados mapas de búsqueda con 3283 claims originales (etiquetas y entidades).
+
+--- INICIANDO LA CREACIÓN DEL DATASET CON 3229 CASOS PERTURBADOS ---
+Procesando caso 100/3229...
+Procesando caso 200/3229...
+Procesando caso 300/3229...
+Procesando caso 400/3229...
+Procesando caso 500/3229...
+Procesando caso 600/3229...
+Procesando caso 700/3229...
+Procesando caso 800/3229...
+Procesando caso 900/3229...
+Procesando caso 1000/3229...
+Procesando caso 1100/3229...
+Procesando caso 1200/3229...
+Procesando caso 1300/3229...
+Procesando caso 1400/3229...
+Procesando caso 1500/3229...
+Procesando caso 1600/3229...
+Procesando caso 1700/3229...
+Procesando caso 1800/3229...
+Procesando caso 1900/3229...
+Procesando caso 2000/3229...
+Procesando caso 2100/3229...
+Procesando caso 2200/3229...
+Procesando caso 2300/3229...
+Procesando caso 2400/3229...
+Procesando caso 2500/3229...
+Procesando caso 2600/3229...
+Procesando caso 2700/3229...
+Procesando caso 2800/3229...
+Procesando caso 2900/3229...
+Procesando caso 3000/3229...
+Procesando caso 3100/3229...
+Procesando caso 3200/3229...
+
+--- PROCESO FINALIZADO ---
+Se generaron 3229 casos de prueba para la evaluación.
+Dataset de evaluación completo guardado en: 'evaluation_dataset_complete.json'
+
+--- Ejemplo de un caso de prueba generado (nueva estructura): ---
+{'metadata': {'original_triple': ['Mobyland', 'successor', '"Aero 2"'],
+              'perturbation_type': 'SEMANTIC_ENTITY_SUBSTITUTION',
+              'perturbed_triple': ['Mobyland',
+                                   'successor',
+                                   'Fairchild_C-119_Flying_Boxcar']},
+ 'original_claim': 'I have heard that Mobyland had a successor.',
+ 'original_evidence': [['Mobyland', 'service', 'Telecommunication'],
+                       ['Mobyland', 'locationCountry', 'Poland'],
+                       ['Mobyland', 'successor', '"Aero 2"'],
+                       ['Mobyland', 'foundingYear', '"2006"'],
+                       ['Mobyland', 'keyPeople', '"\'\'\'"'],
+                       ['Mobyland', 'keyPeople', 'Andrzej_Chajec'],
+                       ['Mobyland', 'locationCity', 'Warsaw'],
+                       ['Mobyland', 'industry', '"Telecommunications"'],
+                       ['Mobyland', 'industry', 'Telecommunication'],
+                       ['Mobyland',
+                        'type',
+                        'Private_company_limited_by_shares'],
+                       ['Mobyland', 'keyPeople', 'Adam_Kuriański'],
+                       ['Mobyland', 'regionServed', 'Poland'],
+                       ['Mobyland', 'keyPerson', 'Andrzej_Chajec'],
+                       ['Mobyland', 'keyPerson', 'Adam_Kuriański']],
+ 'original_label': 'SUPPORTED',
+ 'perturbed_claim': 'I have heard that Mobyland had a successor, the '
+                    'Fairchild_C-119_Flying_Boxcar.',
+ 'perturbed_evidence': [['Mobyland', 'service', 'Telecommunication'],
+                        ['Mobyland', 'successor', '"Aero 2"'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~aircraftTransport',
+                         'Vietnam_Air_Force'],
+                        ['Mobyland', 'locationCity', 'Warsaw'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~predecessor',
+                         'Fairchild_XC-120_Packplane'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'type',
+                         'Military_transport_aircraft'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~aircraftTransport',
+                         'VMR-152'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~predecessor',
+                         'Fairchild_AC-119'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'manufacturer',
+                         'Fairchild_Aircraft'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~aircraftTransport',
+                         '435_Transport_and_Rescue_Squadron'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'related',
+                         '"*Fairchild C-82 Packet\\n*Fairchild XC-120 '
+                         'Packplane\\n*Fairchild AC-119"'],
+                        ['Mobyland', 'industry', '"Telecommunications"'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'successor',
+                         'Fairchild_AC-119'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'successor',
+                         'Fairchild_XC-120_Packplane'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'productionEndYear',
+                         '"1955"'],
+                        ['Mobyland', 'keyPerson', 'Andrzej_Chajec'],
+                        ['Mobyland', 'keyPerson', 'Adam_Kuriański'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~successor',
+                         'Fairchild_C-82_Packet'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'capacity',
+                         '"** 62 troops or\\n** 35 stretchers"'],
+                        ['Mobyland', 'foundingYear', '"2006"'],
+                        ['Mobyland', 'keyPeople', '"\'\'\'"'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         '~aircraftTransport',
+                         'VMGR-252'],
+                        ['Mobyland',
+                         'type',
+                         'Private_company_limited_by_shares'],
+                        ['Mobyland', 'keyPeople', 'Andrzej_Chajec'],
+                        ['Mobyland', 'keyPeople', 'Adam_Kuriański'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'productionStartYear',
+                         '"1949"'],
+                        ['Mobyland', 'locationCountry', 'Poland'],
+                        ['Fairchild_C-119_Flying_Boxcar',
+                         'predecessor',
+                         'Fairchild_C-82_Packet'],
+                        ['Mobyland', 'industry', 'Telecommunication'],
+                        ['Mobyland', 'regionServed', 'Poland']],
+ 'perturbed_label': 'REFUTED'}
+
+
+
+
+ {'metadata': {'original_triple': [],
+              'perturbation_type': 'SEMANTIC_ENTITY_SUBSTITUTION',
+              'perturbed_triple': []},
+ 'original_claim': '',
+ 'original_evidence': [],
+ 'original_label': '',
+ 'perturbed_claim': '',
+ 'perturbed_evidence': [],
+ 'perturbed_label': ''}
